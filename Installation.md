@@ -6,7 +6,7 @@
 | --- | --- |
 | Minecraft / loader | 1.20.1 / Forge 47.4.2+; 1.21.1 / NeoForge 21.1.0+ (build target 21.1.252) |
 | Java | 21, for both enabled nodes |
-| KineticCore | Required: 26.10.3+, matching Minecraft and loader |
+| KineticCore | Required: 26.10.4+, matching Minecraft and loader |
 | Recipe viewers | Optional: JEI 15.20+ on Forge or JEI 19+ on NeoForge; EMI and REI |
 | Item tooltips | Rendered by Content Studio on clients; no KubeJS dependency |
 

@@ -4,7 +4,7 @@
 
 Content Studio gives pack authors and server administrators in-game editors for recipes, loot tables, villager trades, and item tooltips. Searchable item selection, version-specific item-data editing, previews, and persistent rules help manage content directly inside a world.
 
-This local Wiki draft is pending publication. English and Chinese topics are separate pages, following KineticCore's Wiki layout.
+English and Chinese topics are separate pages, following KineticCore's Wiki layout.
 
 ### Tutorial topics
 
@@ -28,7 +28,7 @@ This local Wiki draft is pending publication. English and Chinese topics are sep
 
 Content Studio 面向整合包作者与服务器管理员，提供配方、战利品表、村民交易和物品提示的游戏内编辑器。通过物品搜索、分版本物品数据编辑、预览与持久化规则，可以直接在世界中制作和调整内容。
 
-这是待上线的本地 Wiki 草稿。按照 KineticCore Wiki 的格式，中英文主题分别保存在独立页面中。
+按照 KineticCore Wiki 的格式，中英文主题分别保存在独立页面中。
 
 ### 教程主题
 

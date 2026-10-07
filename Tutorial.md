@@ -4,7 +4,7 @@
 
 Content Studio gives pack authors and server administrators in-game editors for recipes, loot tables, villager trades, and item tooltips. Searchable item selection, version-specific item-data editing, previews, and persistent rules help manage content directly inside a world.
 
-This local Wiki draft is pending publication. Choose a topic below; each topic has a separate Chinese page linked at the top.
+Choose a topic below; each topic has a separate Chinese page linked at the top.
 
 - [Installation and access](Installation)
 - [Versions and item-data syntax](Versions-and-Item-Data)

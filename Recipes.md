@@ -13,6 +13,7 @@
 - Input item data can be ignored, matched as required values, or matched exactly; the version-specific behavior is explained below. Output item-data retention is a separate setting.
 - Search by name, ID, `@modid`, or `#tag`; inventory and equipment views help select existing stacks.
 - Browse saved additions in the preview, reopen a recipe for editing, or mark it for deletion.
+- Vanilla workstation screens and embedded JEI layouts retain their own backgrounds and item positions. The custom recipe browser uses KineticCore's checkerboard item slots; removal previews use native slot textures.
 - Unresolved items appear as barrier placeholders. Replace invalid slots before saving.
 
 **Slot controls and data modes:** with an empty carried stack, left-click an empty slot to select an item; input selectors also accept item tags. Shift+left-click an occupied editable slot to edit NBT on Forge or components on NeoForge. Right-click a concrete input to cycle `0` (ignore data), `1` (weak), and `2` (exact); tag ingredients do not cycle these modes. Right-click the output to toggle data retention where supported; smithing does not offer this toggle.

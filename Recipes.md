@@ -13,6 +13,7 @@
 - Input item data can be ignored, matched as required values, or matched exactly; the version-specific behavior is explained below. Output item-data retention is a separate setting.
 - Search by name, ID, `@modid`, or `#tag`; inventory and equipment views help select existing stacks.
 - Browse saved additions in the preview, reopen a recipe for editing, or mark it for deletion.
+- Output stack counts appear at the bottom-right of each preview slot in white with a dark shadow.
 - Vanilla workstation screens and embedded JEI layouts retain their own backgrounds and item positions. The custom recipe browser uses KineticCore's checkerboard item slots; removal previews use native slot textures.
 - Unresolved items appear as barrier placeholders. Replace invalid slots before saving.
 

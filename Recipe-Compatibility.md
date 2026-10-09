@@ -24,15 +24,11 @@ Tag ingredient slots cycle through real matching items. A gold `#` badge in the 
 
 Only installed native datapack recipes are editable. Twilight Forest's newer entity/block conversion data maps and synthetic viewer displays are separate systems; their presence in JEI does not turn them into recipe JSON. Special crafting serializers without editable fields remain unavailable for ingredient editing. Powah's 26.1.2 dependency is currently an alpha release; no matching 26.1.2 dependency was included for the other two mods.
 
-See the [extension results and 1080p English/Chinese captures](https://github.com/JMK-39/ContentStudio/tree/master/docs/validation/2026-10-09-recipe-category-expansion).
+## Goety
 
-## Initial verified scope
+With Goety installed, search for **Goety** in Recipes and choose its workstation or recipe type. The native editor supports rituals, brazier recipes, brewing, cursed infusing, pulverizing and soul absorbing. Goety on 1.21.1 also provides cauldron and suspicious-stew cauldron recipes.
 
-The 2026-10-09 run covered 26 reference mod families across 54 installed mod/version combinations. One editable real recipe per serializer type was changed, saved through the actual network handler, reloaded, checked in the live recipe manager and restored. Totals include bundled/library serializers: **173** types on Forge 1.20.1, **200** on NeoForge 1.21.1 and **45** on NeoForge 26.1.2.
-
-This does not mean every recipe or every physical machine production cycle was exercised. Respectively **23**, **30** and **6** types had no suitable stable editable fields and remain unverified. Only the third-party mods actually installed for that version are available; no matching dependency was included for several mod/version combinations.
-
-See the [per-mod matrix, exact dependency versions and per-type results](https://github.com/JMK-39/ContentStudio/tree/master/docs/validation/2026-10-09-native-recipes).
+Click the input or result to choose items or tags; use the parameter fields for soul cost, duration and other data exposed by that recipe. Ritual activation items remain separate from the surrounding ingredients. **Save and Reload** applies the override, and **Restore Original** removes it. Available categories follow the installed Goety version; no matching 26.1.2 dependency is currently included.
 
 ## Saving safely
 

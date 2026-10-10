@@ -65,3 +65,7 @@ Only recipes supplied as valid datapack JSON enter this importer. Runtime-only s
 See [Recipe compatibility](Recipe-Compatibility) for supported scope and saving rules.
 
 Choose **New Mod Recipe** to browse mods and their registered recipe types. Select a template, change its materials and output, then save under the generated or your own recipe ID. This creates an independent recipe and leaves the template unchanged. In **Added Recipe Management**, filter Vanilla records by the output mod; **Saved Mod Recipes** lists native saved recipes with a mod filter. Added native recipes have a Delete action; edited originals have Restore Original.
+
+Recipe tag inputs show a gold # marker at the upper left. Quantities stay at the lower right. Recipe, loot, trade and tooltip editor Back controls are at the upper left whenever the header has space, or at the lower left for inventory-style layouts.
+
+Item lists and workstation entry icons use the API checkerboard slot background. Native workstation recipe diagrams retain their original backgrounds.

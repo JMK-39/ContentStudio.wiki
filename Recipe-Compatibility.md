@@ -6,11 +6,11 @@ ContentStudio discovers original datapack recipes and serializers supplied by in
 
 **JEI is required for third-party visual editing.** The editor directly draws the mod's JEI category, including its background, animations and slot positions. Without JEI, Vanilla editors remain visual, third-party editing entries are hidden, and previously saved recipes keep loading. EMI and REI can open recipe views, but do not supply this visual editing layout.
 
-Recipe lists show result icons; hover to see the recipe ID and type. Left-click an editable item slot to choose an item or tag. Right-click opens editing, material duplication where applicable, and removal. Tagged inputs cycle matching items and have a lower-right `#` marker. Unedited components, NBT, conditions, probabilities and custom data are preserved.
+Recipe lists show result icons; hover to see the recipe ID and type. Left-click an editable item slot to choose an item or tag. Right-click opens editing, material duplication where applicable, and removal. Tagged inputs cycle matching items and have a gold upper-left `#` marker; quantities remain at the lower right. Unedited components, NBT, conditions, probabilities and custom data are preserved.
 
 For Create, **Assembly Steps** adds, copies, moves or removes steps. Each step retains its own materials and settings. Long sequences use whole rows in the step editor. Large JEI layouts scroll at their normal icon size.
 
-Use **Save and Reload** to apply a draft, or **Restore Original** to remove its override. The server checks permissions, the recipe serializer, conditions, target ID and draft freshness before writing. Conditional Forge recipes expose their active branch while preserving the surrounding conditions and inactive branches. Overrides continue to apply at the existing late override stage.
+Use **Save** to persist a draft while keeping the editor open, or **Restore Original** to remove its override. Supported native types update the server's running recipes immediately; other changes wait for one reload when the complete recipe UI closes. Closing also synchronizes recipes to clients. The server checks permissions, the recipe serializer, conditions, target ID and draft freshness before writing. Conditional Forge recipes expose their active branch while preserving the surrounding conditions and inactive branches. Overrides continue to apply at the existing late override stage.
 
 ## Availability
 

@@ -17,3 +17,5 @@ On Forge, item loot functions use `minecraft:set_nbt`; global removal rules stor
 NeoForge global removal compares explicit component patches, ignoring item counts and implicit item defaults: `item` checks the ID; `components_present` requires a nonempty patch; `components_fuzzy` requires every configured patch entry (an empty requirement instead requires a nonempty patch); `components_exact` requires the same complete patch. Component-removal entries are part of the patch comparison. Rebuild old `nbt`/`nbt_*` rules with component data and these native mode names; they are not converted automatically.
 
 The server validates saved table data and updates the affected runtime loot tables. These changes do not replace items already generated inside an opened chest.
+
+At runtime, an entry for a missing item or `minecraft:air` yields no item when selected. Its weight and conditions still count. If a whole override cannot be parsed, that table yields no loot. A valid entry that explicitly lists `minecraft:barrier` can still drop it. The server applies this cleanup to an in-memory copy and leaves the saved JSON intact.

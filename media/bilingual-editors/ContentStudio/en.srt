@@ -1,0 +1,15 @@
+1
+00:00:00,440 --> 00:00:04,560
+Find Create in the recipe manager and open its recipes.
+
+2
+00:00:08,895 --> 00:00:13,355
+Open a recipe and click its output slot to see the quantity.
+
+3
+00:00:13,450 --> 00:00:17,770
+Change the quantity from one to three, then save.
+
+4
+00:00:17,865 --> 00:00:22,255
+Reopen the recipe. Its saved output quantity is three.

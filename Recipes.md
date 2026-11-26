@@ -44,11 +44,10 @@ Removal rules run against the original datapack recipe pool **before** KubeJS an
 
 Open a Create milling recipe and click its output slot. Keep the same item, change the quantity from one to three and save. Decoding the stored recipe override with the game’s recipe serializer verifies that its configured quantity is three.
 
-![Opening a Create milling recipe, editing its output quantity from one to three and saving it in the visual editor](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/tutorials-20261126/en.gif)
+![Opening a Create milling recipe, editing its output quantity from one to three and saving it in the visual editor](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/bilingual-editors/ContentStudio/en.gif)
 
-#### Narrated walkthrough
+[Watch with English narration](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/bilingual-editors/ContentStudio/en.mp4) · [Download English subtitles](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/bilingual-editors/ContentStudio/en.srt)
 
-https://github.com/user-attachments/assets/47be71be-d660-4317-8a7b-acd2230dfbbe
 
 The enlarged recipe hub pins **Vanilla** at the top and shows installed mods below it in a scrollable grid. Search by a mod's registered name or ID, then click **Search**. Vanilla opens the existing crafting, cooking, smithing and stonecutting editors with their native layouts. A mod opens its workstation/type icons; Create separates **Basic Processing** and **Sequenced Assembly** before showing individual workstations.
 

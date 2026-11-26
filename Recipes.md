@@ -40,6 +40,12 @@ Removal rules run against the original datapack recipe pool **before** KubeJS an
 
 ## Installed mods' native recipe fields
 
+**In-game demo**
+
+Open a Create milling recipe through its native preview. Hover over a slot to inspect it, then right-click to open the editor. The added ingredient in the example is a draft. This view requires Create and JEI.
+
+![Captured steps for inspecting a native Create milling slot and editing a draft ingredient](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/showcase-20261126/en/content-recipes.gif)
+
 The enlarged recipe hub pins **Vanilla** at the top and shows installed mods below it in a scrollable grid. Search by a mod's registered name or ID, then click **Search**. Vanilla opens the existing crafting, cooking, smithing and stonecutting editors with their native layouts. A mod opens its workstation/type icons; Create separates **Basic Processing** and **Sequenced Assembly** before showing individual workstations.
 
 1. Search by recipe ID or serializer ID, such as `farmersdelight:cutting`. The list comes from the server's original datapack recipes and your saved native overrides; no hardcoded mod list or extra compatibility dependency is required.

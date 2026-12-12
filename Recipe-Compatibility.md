@@ -2,7 +2,7 @@
 
 [简体中文](配方兼容性)
 
-ContentStudio discovers original datapack recipes and serializers supplied by installed mods. Open **Recipe Manager**, search for a mod, then choose its workstation and recipe type. **Vanilla** stays at the top, including Forge and NeoForge loader recipe types; Create has separate processing and assembly groups. Entry cards have a fixed size and support smooth scrolling and scrollbar dragging.
+Open **Recipe Manager** to browse existing recipes or choose **New Recipe** to create one. Search for a mod and click its card. Both paths skip groups and workstations that offer only one choice. **Vanilla** stays at the top and includes Forge and NeoForge loader recipe types. Create can offer separate processing and assembly groups.
 
 | Editor | Requirements |
 | --- | --- |
@@ -28,4 +28,4 @@ Each Minecraft version retains its native recipe and item-data format. Recipe fi
 
 See [Recipes](Recipes) for save locations and editing instructions.
 
-Choose **New Recipe** to create a separate recipe from a template. In **Recipe Management**, choose **Added** for vanilla additions or **Third-party** for mod recipes you created or edited.
+For a TaCZ recipe, **New Recipe** starts a blank draft. **Copy recipe** in the TaCZ workbench list starts from a template. In **Recipe Management**, choose **Added** for vanilla additions or **Third-party** for mod recipes you created or edited.

@@ -6,10 +6,10 @@ Press **F6** and open **Recipe Manager** in Content Studio. On a server you need
 
 ## Create a TaCZ workbench recipe
 
-With TaCZ installed, choose **New TaCZ recipe** beside the search box. This opens a blank recipe. You can also open the TaCZ workbench list and use **Copy recipe** to start from an existing one.
+With TaCZ installed, choose **New Recipe**, search for `tacz` and click **Timeless & Classics Guns: Zero** to start with an empty recipe. If a mod has just one available workstation, the editor skips the workstation selection. To reuse a recipe instead, click the TaCZ card on the Recipe Manager home page and choose **Copy recipe** in the workbench list.
 
-1. Under **Materials** on the left, click **+**. Choose **Add material** for an item or a group of interchangeable items, or **Gun pack item** for a specific variant from an installed pack. Set the amount beside each slot. Use **×** to remove a material.
-2. Click the slot under **Crafting result** on the right. Search the installed packs, or choose **Other items…** for a regular item. Enter the number produced per craft.
+1. Under **Materials** on the left, click **+** to open the item picker. Select an item, an interchangeable group by tag or a specific variant from an installed pack. Set the quantity beside each slot. Use **×** to remove a material.
+2. Under **Crafting result** on the right, click **+**. The same picker opens with `@tacz` selected in the sidebar and the search field empty. Type a name to narrow the results, or select another mod in the sidebar. For the example below, select `@minecraft`, choose paper and set the output quantity to **2**.
 3. Check **Available at**. If the expected workbench is missing, open **Workbench & category…** and choose a category that it accepts. Several workbenches may share one category. A dimmed workbench cannot list the current recipe.
 4. Choose **Save** and leave the recipe pages. Open a listed workbench and check the category you selected.
 
@@ -71,11 +71,11 @@ Open a Create milling recipe and click its output slot. Keep the same item, chan
 
 [Watch with English narration](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/bilingual-editors/ContentStudio/en.mp4) · [Download English subtitles](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/bilingual-editors/ContentStudio/en.srt)
 
-Search for the mod by name or ID. The list filters as you type. Choose a workstation and open the result you want to change. Returning to the list keeps your search and scroll position.
+Search for the mod by name or ID. Click the mod, choose a group or workstation if prompted and open the result you want to change. A step with one choice is skipped, including when you go back. Returning to the list keeps your search and scroll position.
 
 1. Click a material or result slot to replace its item. Right-click for actions such as duplicating or removing an ingredient, where supported.
 2. Adjust values such as time, energy or output quantity. Use **More → Advanced settings** if you need to change a recipe ID or a mod-specific setting.
-3. Choose **Save**. To make a separate recipe from a template, choose **New Recipe** from the workbench list. Use **Restore** to undo a change to an original recipe, or **Delete Recipe** to remove a recipe you added.
+3. Choose **Save**. To use an existing recipe as a template, choose **New Recipe** in the workbench list, or **Copy recipe** for TaCZ. Use **Restore** to undo a change to an original recipe, or **Delete Recipe** to remove a recipe you added.
 
 Unchanged JSON fields, custom ingredients, probabilities, tools, containers, conditions and other mod-specific data are retained. Each version keeps its own schema: Forge 1.20.1 uses native NBT data, while the newer versions use their native component representation. A recipe from one Minecraft version is not automatically converted into another version's format.
 

@@ -2,6 +2,29 @@
 
 # Recipe creation and removal
 
+Press **F6** and open **Recipe Manager** in Content Studio. On a server you need permission level 2. Click a **+** slot to add an item, or click a filled slot to replace it. Hover over an icon to check what it accepts.
+
+## Create a TaCZ workbench recipe
+
+With TaCZ installed, choose **New TaCZ recipe** beside the search box. This opens a blank recipe. You can also open the TaCZ workbench list and use **Copy recipe** to start from an existing one.
+
+1. Under **Materials** on the left, click **+**. Choose **Add material** for an item or a group of interchangeable items, or **Gun pack item** for a specific variant from an installed pack. Set the amount beside each slot. Use **×** to remove a material.
+2. Click the slot under **Crafting result** on the right. Search the installed packs, or choose **Other items…** for a regular item. Enter the number produced per craft.
+3. Check **Available at**. If the expected workbench is missing, open **Workbench & category…** and choose a category that it accepts. Several workbenches may share one category. A dimmed workbench cannot list the current recipe.
+4. Choose **Save** and leave the recipe pages. Open a listed workbench and check the category you selected.
+
+In this example the recipe makes two sheets of paper. Hovering over the iron icon shows that any iron ingot in the group works. You can pick that group from the selector without typing its internal name.
+
+![TaCZ recipe showing two materials on the left, two sheets of paper on the right and the matching workbenches below](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/recipe-editor/tacz-en.png)
+
+If **Save** is unavailable, check the message at the top. A new recipe needs a result, at least one material, positive quantities, a result that fits in one stack, and a matching workbench. If the server’s recipes change while you create a new one, use **Refresh draft**, check your selections and save again.
+
+## Edit a vanilla workstation recipe
+
+Choose **Vanilla**, then a workstation. The left slots follow the workstation layout. In a shaped recipe, leave gaps where the player should leave slots empty. Set **Produced per craft** on the right and check the count in the center preview. Right-click an occupied side slot to replace or clear it.
+
+![A crafting table recipe with a recovery compass on the left and two sheets of paper in the live preview](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/recipe-editor/vanilla-en.png)
+
 | Creation editor | Input layout |
 | --- | --- |
 | Crafting table | 3×3 shaped or shapeless ingredients |
@@ -17,11 +40,11 @@
 - Vanilla workstation screens and embedded JEI layouts retain their own backgrounds and item positions. The custom recipe browser uses KineticCore's checkerboard item slots; removal previews use native slot textures.
 - Unresolved items appear as barrier placeholders. Replace invalid slots before saving.
 
-**Slot controls and data modes:** with an empty carried stack, left-click an empty slot to select an item; input selectors also accept item tags. Shift+left-click an occupied editable slot to edit NBT on Forge or components on NeoForge. Right-click a concrete input to cycle `0` (ignore data), `1` (weak), and `2` (exact); tag ingredients do not cycle these modes. Right-click the output to toggle data retention where supported; smithing does not offer this toggle.
+In the **center preview**, click a slot with an empty cursor to choose or replace an item. Shift+left-click a filled slot to edit NBT on Forge or components on NeoForge. Right-click an individual input to cycle between ignoring data, matching required values and matching exactly. Right-click the output to toggle data retention where supported. Smithing always uses its own output rules.
 
 On Forge, weak mode matches the required NBT subset and exact mode matches the whole NBT compound. On NeoForge, weak mode checks each configured component value, including a required absence for a removed component; exact mode compares the item's effective components. Component values are compared as complete values, so a `minecraft:custom_data` compound is not recursively treated as a Forge NBT subset.
 
-Recipe bundle stacks use `nbt` on Forge and `components` on NeoForge. The output flag is `output_use_nbt` on Forge or `output_use_components` on NeoForge; each `inputs` entry uses the same numeric `mode` field on both versions. In editor/network code, the input-mode list is `inputNbtModes` on Forge or `inputComponentModes` on NeoForge, and the output flag is `outputUseNbt` or `outputUseComponents`. These editor names are not extra recipe-bundle JSON keys.
+## Remove or restore recipes
 
 The removal manager shows each original datapack recipe's ID, status, and matching rules. Select an output to inspect its individual acquisition paths. Choose a mod, output, item tag, or recipe type to preview a broader rule: the impact list groups all matching original recipes by output and starts fully selected. An output checkbox controls only the recipe IDs currently listed under that output; expand the group to change one recipe. Searching the list does not change hidden selections. Right-clicking an item and choosing a recipe type opens the same impact list for that type across **all** outputs.
 
@@ -38,7 +61,7 @@ Removal rules run against the original datapack recipe pool **before** KubeJS an
 
 **Save timing:** saving writes the relevant grouped file and keeps the current editor open. Supported native recipe types update the server's running recipe manager immediately; built-in additions and changes that need a rebuild wait for one datapack reload when the complete recipe-editing session closes. Closing also synchronizes recipes to clients. Each Save no longer runs a full reload. The removal screen still submits its complete draft with **Save and apply**; wait for the server's applied result before testing removal rules. Validation or write failure retains the draft. A pending/reload-failed message means the saved file still needs its application step.
 
-## Installed mods' native recipe fields
+## Edit another mod’s recipes
 
 ### Change a Create milling recipe’s output in its visual layout
 
@@ -48,14 +71,11 @@ Open a Create milling recipe and click its output slot. Keep the same item, chan
 
 [Watch with English narration](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/bilingual-editors/ContentStudio/en.mp4) · [Download English subtitles](https://raw.githubusercontent.com/wiki/JMK-39/ContentStudio/media/bilingual-editors/ContentStudio/en.srt)
 
+Search for the mod by name or ID. The list filters as you type. Choose a workstation and open the result you want to change. Returning to the list keeps your search and scroll position.
 
-The enlarged recipe hub pins **Vanilla** at the top and shows installed mods below it in a scrollable grid. Search by a mod's registered name or ID, then click **Search**. Vanilla opens the existing crafting, cooking, smithing and stonecutting editors with their native layouts. A mod opens its workstation/type icons; Create separates **Basic Processing** and **Sequenced Assembly** before showing individual workstations.
-
-1. Search by recipe ID or serializer ID, such as `farmersdelight:cutting`. The list comes from the server's original datapack recipes and your saved native overrides; no hardcoded mod list or extra compatibility dependency is required.
-2. Select a result icon to open its recipe. Left-click an editable slot to choose its item or tag; right-click for editing, material duplication and removal. **Recipe Parameters** shows root values such as time, energy and loop count. **Selected Slot Fields** and **Advanced Fields** expose full nested data.
-3. Use **Add Field** for optional values omitted by the original recipe, such as `count`. Select Text, Number, Boolean, Object, Array or Null and enter the serializer's actual field name. Arrays can add their first member, duplicate an existing member with `+`, or remove a member with `−`. Removing a field asks for confirmation.
-4. Leave **Save ID** unchanged to replace that recipe. Change it to an unused ID to add a copy. The editor refuses an existing target ID rather than replacing another recipe through the copy action.
-5. Choose **Save**. The server checks permissions, draft freshness, native recipe conditions and the installed serializer before writing. The page stays open for further edits; returning to its list shows the latest saved state. The result indicates whether the change applied immediately or waits for the complete recipe UI to close. **Restore Original** removes the saved override through the same application flow; deleting an added copy removes that recipe.
+1. Click a material or result slot to replace its item. Right-click for actions such as duplicating or removing an ingredient, where supported.
+2. Adjust values such as time, energy or output quantity. Use **More → Advanced settings** if you need to change a recipe ID or a mod-specific setting.
+3. Choose **Save**. To make a separate recipe from a template, choose **New Recipe** from the workbench list. Use **Restore** to undo a change to an original recipe, or **Delete Recipe** to remove a recipe you added.
 
 Unchanged JSON fields, custom ingredients, probabilities, tools, containers, conditions and other mod-specific data are retained. Each version keeps its own schema: Forge 1.20.1 uses native NBT data, while the newer versions use their native component representation. A recipe from one Minecraft version is not automatically converted into another version's format.
 
@@ -63,7 +83,7 @@ Every mod, group and workstation card has the same fixed size; long labels scrol
 
 On Forge 1.20.1, a few serializers derive the recipe ID from their own fields. For example, changing an Ars Nouveau enchantment level also changes its native ID. The editor rejects a mismatched ID before saving, so another existing recipe cannot be replaced accidentally. Keep that identity unchanged, or copy to the indicated ID if it is unused.
 
-Third-party visual editing directly uses the mod's JEI category and requires JEI. Without JEI, Vanilla remains visual, third-party editing entries are hidden, and saved recipes keep loading. Categories without an editable native recipe also use fields. Workstation icons and familiar native slot layouts are retained; large layouts scroll at normal icon size. **Assembly Steps** can add, copy, reorder and remove Create steps. **Add Material** copies an existing material for further selection and editing.
+The vanilla and dedicated TaCZ editors work without JEI. For another mod’s visual workstation layout, install its matching JEI version. Large layouts scroll at normal icon size. **Assembly Steps** can add, copy, reorder and remove Create steps. **Add Material** copies an existing material for further editing.
 
 Fluid and Mekanism chemical slots use the installed mod's native textures and colors. Their quantities remain editable in the original recipe fields.
 
@@ -71,12 +91,12 @@ New overrides live in `config/kineticcore/datapack/data/contentstudio/recipe/<mo
 
 The existing late override stage remains in use: an explicit saved override takes precedence over a baseline or scripted recipe with the same ID. Removal rules still target original datapack recipes before scripts. Invalid or unusable saved entries are retained without blocking unrelated valid edits; saving editor settings does not overwrite an ordinary recipe JSON file. Unedited native fields, supported TACZ result groups, NBT and components are preserved.
 
-Only recipes supplied as valid datapack JSON enter this importer. Runtime-only script recipes, synthetic JEI displays and non-recipe systems are not inferred. Dynamic special recipes may have no material/output fields in their JSON; adding arbitrary fields does not make that mod support them. A missing serializer or inactive condition rejects the draft; unsupported or oversized data reports an error. The fields available depend on the installed mod and its version, so 26.1.2 only exposes the recipe types actually present there. A stale draft stays open for copying your changes, but must be reopened before another save.
+Only recipes supplied as valid datapack JSON enter this importer. Runtime-only script recipes, synthetic JEI displays and non-recipe systems are not inferred. Dynamic special recipes may have no material/output fields in their JSON; adding arbitrary fields does not make that mod support them. A missing serializer or inactive condition rejects the draft; unsupported or oversized data reports an error. The fields available depend on the installed mod and its version, so 26.1.2 only exposes the recipe types actually present there. If someone else has edited the same existing recipe, reopen the latest version before applying your changes.
 
 See [Recipe compatibility](Recipe-Compatibility) for supported scope and saving rules.
 
-Choose **New Mod Recipe** to browse mods and their registered recipe types. Select a template, change its materials and output, then save under the generated or your own recipe ID. This creates an independent recipe and leaves the template unchanged. In **Added Recipe Management**, filter Vanilla records by the output mod; **Saved Mod Recipes** lists native saved recipes with a mod filter. Added native recipes have a Delete action; edited originals have Restore Original.
+Use **Recipe Management → Added** for recipes created with vanilla editors. Choose **Third-party** for new or edited mod recipes, including TaCZ. You can filter this list by mod.
 
-Recipe tag inputs show a gold # marker at the upper left. Quantities stay at the lower right. Recipe, loot, trade and tooltip editor Back controls are at the upper left whenever the header has space, or at the lower left for inventory-style layouts.
+In workstation diagrams, tagged inputs show a gold # marker at the upper left. Quantities stay at the lower right. Recipe, loot, trade and tooltip editor Back controls are at the upper left whenever the header has space, or at the lower left for inventory-style layouts.
 
 Item lists and workstation entry icons use the API checkerboard slot background. Native workstation recipe diagrams retain their original backgrounds.
